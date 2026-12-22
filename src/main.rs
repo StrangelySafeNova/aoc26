@@ -1,9 +1,9 @@
-use std::{fs, io};
-
 use app::App;
 use renderer::Renderer;
+use std::{fs, io};
 
 pub mod app;
+pub mod days;
 pub mod renderer;
 
 fn main() -> color_eyre::Result<()> {
