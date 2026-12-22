@@ -7,6 +7,8 @@ edition = "2024"
 color-eyre = "0.6.5"
 crossterm = "0.29.0"
 ratatui = "0.30.2"
+log = "0.4"
+simple-logging = "2.0.2"
 
 # From ratatui hello world example, don't want to bother with optimisation
 [profile.release]

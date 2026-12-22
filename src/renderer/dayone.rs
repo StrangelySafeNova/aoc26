@@ -55,10 +55,14 @@ impl Renderer {
     /// DayOne instead of String or u32 to not accidentally use the function in
     ///     another context
     pub(super) fn render_result_strip(&self, frame: &mut Frame, result_strip: Rect, data: &DayOne) {
-        let result_label: Line = Line::from_iter([
-            Span::from(" Top 3 multiplied : "),
+        let mut result_label: Line = Line::from_iter([
+            Span::from(format!(" Top 3 multiplied ({}/{}): ", data.progress, data.total)),
             Span::from(data.top3_mult.to_string()).bold(),
         ]);
+
+        if data.finished == true {
+            result_label.spans.push(Span::from(" - done").italic());
+        }
 
         let result_block: Block = Block::bordered();
         let result_block_area: Rect = result_block.inner(result_strip);
