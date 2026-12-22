@@ -1,4 +1,11 @@
-use ratatui::{Frame, layout::{Layout, Margin, Rect}, macros::{horizontal, vertical}, style::Stylize, text::{Line, Span}, widgets::{Bar, BarChart, Block, Paragraph}};
+use ratatui::{
+    Frame,
+    layout::{Layout, Margin, Rect},
+    macros::{horizontal, vertical},
+    style::Stylize,
+    text::{Line, Span},
+    widgets::{Bar, BarChart, Block, Paragraph},
+};
 
 pub struct Renderer {
     top10: [(u32, u32); 10],
@@ -19,7 +26,7 @@ impl Renderer {
             top3_mult: top3_mult,
         }
     }
-    
+
     /// main render function that renders all widgets
     // TODO: reactability(?) for smaller terminals
     pub fn render(&self, frame: &mut Frame) {
@@ -47,9 +54,9 @@ impl Renderer {
     fn render_graph(&self, frame: &mut Frame, content_area: Rect) {
         let padded_content: Rect = content_area.inner(Margin::new(10, 5));
 
-        let bar_list: [Bar; 10] = self.top10.map(|(value, amount)| -> Bar {
-            Bar::with_label(value.to_string(), amount.into())
-        });
+        let bar_list: [Bar; 10] = self
+            .top10
+            .map(|(value, amount)| -> Bar { Bar::with_label(value.to_string(), amount.into()) });
 
         frame.render_widget(BarChart::new(bar_list), padded_content);
     }

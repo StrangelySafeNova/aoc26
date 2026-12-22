@@ -1,10 +1,10 @@
 use std::{fs, io};
 
-use renderer::Renderer;
 use app::App;
+use renderer::Renderer;
 
-pub mod renderer;
 pub mod app;
+pub mod renderer;
 
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;

@@ -1,5 +1,5 @@
-use std::io;
 use ratatui::DefaultTerminal;
+use std::io;
 
 use crate::Renderer;
 
@@ -25,10 +25,6 @@ impl App {
         let top10: [(u32, u32); 10] = [(0, 0); 10];
         let top3_mult: u32 = top10[0].0 * top10[1].0 * top10[2].0;
 
-        Renderer::new(
-            top10,
-            top3_mult,
-        )
+        Renderer::new(top10, top3_mult)
     }
 }
-
