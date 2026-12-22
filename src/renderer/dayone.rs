@@ -28,7 +28,7 @@ impl Renderer {
         self.render_result_strip(frame, result_strip, data);
     }
 
-    pub(super) fn create_main_block(&self) -> Block<'_> {
+    fn create_main_block(&self) -> Block<'_> {
         let title: Line = Line::from_iter([Span::from(" AOC26 - Day 1 ")]).centered();
         Block::bordered().title(title)
     }
@@ -37,7 +37,7 @@ impl Renderer {
     ///
     /// DayOne instead of an array to not accidentally use the function in
     ///     another context
-    pub(super) fn render_graph(&self, frame: &mut Frame, content_area: Rect, data: &DayOne) {
+    fn render_graph(&self, frame: &mut Frame, content_area: Rect, data: &DayOne) {
         let padded_content: Rect = content_area.inner(Margin::new(10, 3));
 
         let bar_list: [Bar; 10] = data
@@ -54,9 +54,12 @@ impl Renderer {
     ///
     /// DayOne instead of String or u32 to not accidentally use the function in
     ///     another context
-    pub(super) fn render_result_strip(&self, frame: &mut Frame, result_strip: Rect, data: &DayOne) {
+    fn render_result_strip(&self, frame: &mut Frame, result_strip: Rect, data: &DayOne) {
         let mut result_label: Line = Line::from_iter([
-            Span::from(format!(" Top 3 multiplied ({}/{}): ", data.progress, data.total)),
+            Span::from(format!(
+                " Top 3 multiplied ({}/{}): ",
+                data.progress, data.total
+            )),
             Span::from(data.top3_mult.to_string()).bold(),
         ]);
 
