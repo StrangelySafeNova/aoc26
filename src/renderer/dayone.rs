@@ -38,13 +38,16 @@ impl Renderer {
     /// DayOne instead of an array to not accidentally use the function in
     ///     another context
     pub(super) fn render_graph(&self, frame: &mut Frame, content_area: Rect, data: &DayOne) {
-        let padded_content: Rect = content_area.inner(Margin::new(10, 5));
+        let padded_content: Rect = content_area.inner(Margin::new(10, 3));
 
         let bar_list: [Bar; 10] = data
             .top10
             .map(|(value, amount)| -> Bar { Bar::with_label(value.to_string(), amount.into()) });
 
-        frame.render_widget(BarChart::new(bar_list), padded_content);
+        frame.render_widget(
+            BarChart::horizontal(bar_list).bar_width(1).bar_gap(2),
+            padded_content,
+        );
     }
 
     /// Renders the little "status bar" at the bottom that shows the result

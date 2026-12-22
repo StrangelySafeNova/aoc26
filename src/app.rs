@@ -24,7 +24,18 @@ impl App {
     }
 
     fn mock_data() -> Renderer {
-        let top10: [(u32, u32); 10] = [(0, 0); 10];
+        let top10: [(u32, u32); 10] = [
+            (57, 6),
+            (43, 5),
+            (76, 4),
+            (78, 3),
+            (45, 2),
+            (55, 1),
+            (0, 0),
+            (0, 0),
+            (0, 0),
+            (0, 0),
+        ];
         let top3_mult: u32 = top10[0].0 * top10[1].0 * top10[2].0;
 
         Renderer::new(Day::One(DayOne::new(top10, top3_mult)))
