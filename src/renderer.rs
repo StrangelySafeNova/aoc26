@@ -24,7 +24,7 @@ impl Renderer {
         };
     }
 
-    pub(super) fn set_day(&mut self, new_day: Day) -> Result<(), IncorrectEnumError> {
+    pub fn set_day(&mut self, new_day: Day) -> Result<(), IncorrectEnumError> {
         match &self.day {
             One(_) => {
                 self.day = new_day;
